@@ -4,6 +4,18 @@
     <string name="start_new_picture_game">Гадать по картинке</string>
     <string name="start_new_name_game">Гадать по названию</string>
 
+    <string name="choose_sign_set">Какие знаки учить</string>
+    <string name="choose_quiz_length">Вопросов в игре</string>
+    <string name="quiz_length_all">Все</string>
+    <string name="questions_in_game">Вопросов в этой игре: %1$d</string>
+    <string name="sign_set_with_count">%1$s (%2$d)</string>
+    <string name="sign_set_all">Все знаки</string>
+    <string name="sign_set_essential">Основные</string>
+    <string name="sign_set_warning">Предупреждающие</string>
+    <string name="sign_set_prohibitory">Запрещающие</string>
+    <string name="sign_set_mandatory">Предписывающие</string>
+    <string name="sign_set_informational">Информационные</string>
+
     <string name="next_button">Дальше</string>
     <string name="new_game">По новой</string>
     <string name="congratulations">Успех!</string>

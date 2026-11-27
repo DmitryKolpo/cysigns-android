@@ -6,16 +6,17 @@ import javax.inject.Inject
 
 class QuizRepository @Inject constructor() {
 
-    fun getRandomQuestion(): QuizQuestion {
-        val shuffledSigns = Signs.entries.toMutableList().shuffled()
-        return QuizQuestion(
-            correctSign = shuffledSigns[0],
-            incorrectSigns = shuffledSigns.takeLast(3),
-        )
-    }
-
-    fun getQuestions(): List<QuizQuestion> {
-        return Signs.entries.map {
+    /**
+     * Builds one game: every sign in [signs] in random order, cut to [length] questions
+     * (null means no limit).
+     */
+    fun getQuestions(
+        signs: List<Signs> = Signs.entries,
+        length: Int? = null,
+    ): List<QuizQuestion> {
+        val questionSigns = signs.distinct().shuffled()
+        val limited = if (length != null) questionSigns.take(length) else questionSigns
+        return limited.map {
             QuizQuestion(
                 correctSign = it,
                 incorrectSigns = getRandomSigns(exceptSign = it),

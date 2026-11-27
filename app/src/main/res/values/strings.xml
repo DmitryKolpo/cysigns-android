@@ -4,6 +4,18 @@
     <string name="start_new_picture_game">Start New Picture Game</string>
     <string name="start_new_name_game">Start New Name Game</string>
 
+    <string name="choose_sign_set">Signs to practise</string>
+    <string name="choose_quiz_length">Questions per game</string>
+    <string name="quiz_length_all">All</string>
+    <string name="questions_in_game">%1$d questions in this game</string>
+    <string name="sign_set_with_count">%1$s (%2$d)</string>
+    <string name="sign_set_all">All signs</string>
+    <string name="sign_set_essential">Essential</string>
+    <string name="sign_set_warning">Warning</string>
+    <string name="sign_set_prohibitory">Prohibitory</string>
+    <string name="sign_set_mandatory">Mandatory</string>
+    <string name="sign_set_informational">Informational</string>
+
     <string name="next_button">Next</string>
     <string name="new_game">New Game</string>
     <string name="congratulations">Congratulations!</string>

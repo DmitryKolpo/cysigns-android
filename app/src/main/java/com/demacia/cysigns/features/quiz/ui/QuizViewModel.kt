@@ -1,7 +1,10 @@
 package com.demacia.cysigns.features.quiz.ui
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.demacia.cysigns.data.QuizLength
+import com.demacia.cysigns.data.SignSet
 import com.demacia.cysigns.data.Signs
 import com.demacia.cysigns.features.quiz.data.QuizQuestion
 import com.demacia.cysigns.features.quiz.domain.QuizRepository
@@ -25,7 +28,11 @@ import javax.inject.Inject
 @HiltViewModel
 class QuizViewModel @Inject constructor(
     private val quizRepository: QuizRepository,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
+
+    private val signSet = SignSet.fromName(savedStateHandle.get<String>(ARG_SIGN_SET))
+    private val quizLength = QuizLength.fromName(savedStateHandle.get<String>(ARG_QUIZ_LENGTH))
 
     private val state = MutableStateFlow(QuizState.default())
     val uiState: Flow<QuizUiState> = state
@@ -69,7 +76,10 @@ class QuizViewModel @Inject constructor(
     }
 
     private suspend fun loadNewGame() {
-        val allQuestions = quizRepository.getQuestions().shuffled()
+        val allQuestions = quizRepository.getQuestions(
+            signs = signSet.signs,
+            length = quizLength.count,
+        )
         val question = allQuestions[0]
         reduce(StartNewGame(allQuestions, question))
     }
@@ -157,6 +167,9 @@ class QuizViewModel @Inject constructor(
         state.emit(newValue)
     }
 }
+
+const val ARG_SIGN_SET = "set"
+const val ARG_QUIZ_LENGTH = "length"
 
 sealed interface Event {
     sealed interface Ui : Event {
