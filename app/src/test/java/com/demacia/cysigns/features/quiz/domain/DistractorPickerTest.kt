@@ -35,11 +35,11 @@ class DistractorPickerTest {
     @Test
     fun `small family is topped up with signs of the same shape first`() {
         val pool = listOf(
-            Signs.Noentry, // Prohibition, circle
-            Signs.Turnleft, // Mandatory, circle
-            Signs.Keepleft, // Mandatory, circle
-            Signs.Slipperyroad, // Warning, triangle
-            Signs.Tunnel, // Warning, triangle
+            Signs.Noentry,
+            Signs.Turnleft,
+            Signs.Keepleft,
+            Signs.Slipperyroad,
+            Signs.Tunnel,
         )
         val wrong = DistractorPicker(Random(1), pool).pick(Signs.Noentry)
 

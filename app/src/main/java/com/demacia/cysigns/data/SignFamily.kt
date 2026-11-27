@@ -1,9 +1,5 @@
 package com.demacia.cysigns.data
 
-/**
- * Overall outline of a sign. Used as a fallback when a [SignFamily] has too few
- * members to fill all the wrong answers in a quiz question.
- */
 enum class SignShape {
     Triangle,
     Circle,
@@ -13,43 +9,19 @@ enum class SignShape {
     Gesture,
 }
 
-/**
- * Groups of signs that look alike, so that wrong answers in a quiz can be
- * picked from signs that are easy to confuse with the right one.
- */
 enum class SignFamily(val shape: SignShape) {
-    /** Red-bordered triangles warning of a hazard ahead. */
     Warning(SignShape.Triangle),
-
-    /** Red circles that forbid or limit something. */
     Prohibition(SignShape.Circle),
-
-    /** Blue circles that require something. */
     Mandatory(SignShape.Circle),
-
-    /** Stop, give way, priority road and right-of-way signs. */
     Priority(SignShape.Special),
-
-    /** Blue or white rectangles that inform about the road. */
     Information(SignShape.Rectangle),
-
-    /** Direction boards and confirmation signs. */
     Direction(SignShape.Rectangle),
-
-    /** Roadside services: fuel, food, lodging, facilities. */
     Service(SignShape.Rectangle),
-
-    /** Small plates shown under another sign. */
     Supplementary(SignShape.Rectangle),
-
-    /** Lines and markings painted on the road. */
     RoadMarking(SignShape.Marking),
-
-    /** Traffic police hand signals. */
     PoliceSignal(SignShape.Gesture),
 }
 
-/** Exhaustive on purpose: a new sign will not compile until it is given a family. */
 val Signs.family: SignFamily
     get() = when (this) {
         Signs.Trafficsignalsahead,
