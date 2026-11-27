@@ -71,7 +71,7 @@ class QuizViewModel @Inject constructor(
     }
 
     private suspend fun loadNewGame() {
-        val allQuestions = quizRepository.getQuestions().shuffled()
+        val allQuestions = quizRepository.getQuestions()
         val question = allQuestions[0]
         reduce(StartNewGame(allQuestions, question))
     }
