@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.demacia.cysigns.data.Signs
 import com.demacia.cysigns.features.quiz.data.QuizQuestion
 import com.demacia.cysigns.features.quiz.domain.QuizRepository
+import com.demacia.cysigns.data.progress.WeakSigns
+import com.demacia.cysigns.features.quiz.ui.Action.InsertQuestion
 import com.demacia.cysigns.features.quiz.ui.Action.PerkeleGame
 import com.demacia.cysigns.features.quiz.ui.Action.SaveAllQuestions
 import com.demacia.cysigns.features.quiz.ui.Action.SetQuestion
@@ -100,10 +102,22 @@ class QuizViewModel @Inject constructor(
 
     private suspend fun checkAnswer(signOrdinal: Int) {
         val selectedSign = Signs.entries.toTypedArray()[signOrdinal]
-        val correctSign = state.value.correctSign
+        val currentState = state.value
+        val correctSign = currentState.correctSign ?: return
         val isCorrectAnswer = correctSign == selectedSign
 
         reduce(SetSelectedAnswer(selectedSign, isCorrectAnswer))
+
+        val currentQuestion = currentState.allQuestions.getOrNull(currentState.currentQuestionIndex)
+        if (!isCorrectAnswer && currentQuestion != null && !currentQuestion.isRetry) {
+            // Ask a missed sign once more a few questions later, with new wrong answers.
+            val retry = quizRepository.questionFor(correctSign).copy(isRetry = true)
+            val index = WeakSigns.retryIndex(currentState.currentQuestionIndex, currentState.allQuestions.size)
+            reduce(InsertQuestion(retry, index))
+        }
+
+        // Saved last: it touches disk, and the retry must be queued before Next can be pressed.
+        quizRepository.recordAnswer(correctSign, isCorrectAnswer)
     }
 
     private suspend fun reduce(action: Action) {
@@ -146,6 +160,12 @@ class QuizViewModel @Inject constructor(
                 )
             }
 
+            is InsertQuestion -> state.updateAndGet {
+                it.copy(
+                    allQuestions = it.allQuestions.toMutableList().apply { add(action.index, action.question) },
+                )
+            }
+
             is PerkeleGame -> state.updateAndGet {
                 it.copy(isFinished = true)
             }
@@ -183,6 +203,7 @@ private sealed interface Action {
     data class SaveAllQuestions(val questions: List<QuizQuestion>) : Action
     data class SetSelectedAnswer(val sign: Signs, val isCorrect: Boolean) : Action
     data class SetQuestion(val question: QuizQuestion, val index: Int) : Action
+    data class InsertQuestion(val question: QuizQuestion, val index: Int) : Action
     data object PerkeleGame : Action
 }
 

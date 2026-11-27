@@ -13,6 +13,7 @@ import androidx.navigation.createGraph
 import com.demacia.cysigns.features.home.HomeScreen
 import com.demacia.cysigns.features.info.InfoScreen
 import com.demacia.cysigns.features.quiz.QuizScreen
+import com.demacia.cysigns.features.stats.StatsScreen
 import com.demacia.cysigns.ui.theme.CySignsTheme
 
 @Composable
@@ -36,6 +37,7 @@ private fun RootNavHost() {
                 HomeScreen(
                     startPictureQuiz = { navController.navigate("quiz/picture") },
                     startNameQuiz = { navController.navigate("quiz/name") },
+                    openProgress = { navController.navigate("stats") },
                 )
             }
             //TODO: implement Safe Arguments
@@ -52,6 +54,7 @@ private fun RootNavHost() {
                 )
             }
             composable("info") { InfoScreen() }
+            composable("stats") { StatsScreen() }
         }
     }
 

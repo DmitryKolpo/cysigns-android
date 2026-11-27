@@ -7,9 +7,11 @@ import com.demacia.cysigns.features.home.ui.HomeContent
 fun HomeScreen(
     startPictureQuiz: () -> Unit,
     startNameQuiz: () -> Unit,
+    openProgress: () -> Unit,
 ) {
     HomeContent(
         onStartPictureClicked = startPictureQuiz,
         onStartNameClicked = startNameQuiz,
+        onProgressClicked = openProgress,
     )
 }

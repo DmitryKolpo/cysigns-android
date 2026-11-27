@@ -9,6 +9,17 @@
     <string name="congratulations">Успех!</string>
     <string name="score">Результат:</string>
 
+    <string name="my_progress">Мой прогресс</string>
+    <string name="stats_practiced">Изучено знаков: %1$d из %2$d</string>
+    <string name="stats_accuracy">Общая точность: %1$d%%</string>
+    <string name="stats_weakest_first">Сначала самые сложные знаки. Они чаще попадаются в игре.</string>
+    <string name="stats_empty">Ответов пока нет. Сыграйте, и здесь появятся результаты.</string>
+    <string name="stats_reset">Сбросить прогресс</string>
+    <string name="stats_reset_confirm_title">Сбросить прогресс?</string>
+    <string name="stats_reset_confirm_text">Все сохранённые ответы будут удалены. Это нельзя отменить.</string>
+    <string name="stats_reset_confirm">Сбросить</string>
+    <string name="cancel">Отмена</string>
+
     <!--    Signs   -->
     <string name="traffic_signals_ahead">Светофор впереди</string>
     <string name="crossroads">Перекресток</string>

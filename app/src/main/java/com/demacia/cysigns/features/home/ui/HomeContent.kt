@@ -17,6 +17,7 @@ import com.demacia.cysigns.utils.resource
 internal fun HomeContent(
     onStartPictureClicked: () -> Unit,
     onStartNameClicked: () -> Unit,
+    onProgressClicked: () -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
@@ -31,6 +32,11 @@ internal fun HomeContent(
             title = R.string.start_new_name_game.resource(),
             onClick = onStartNameClicked,
         )
+        Spacer(16.dp)
+        PrimaryButton(
+            title = R.string.my_progress.resource(),
+            onClick = onProgressClicked,
+        )
     }
 }
 
@@ -39,7 +45,7 @@ internal fun HomeContent(
 private fun Preview() {
     MaterialTheme {
         HomeContent(
-            {}, {},
+            {}, {}, {},
         )
     }
 }

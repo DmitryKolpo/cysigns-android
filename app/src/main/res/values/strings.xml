@@ -9,6 +9,17 @@
     <string name="congratulations">Congratulations!</string>
     <string name="score">Your score:</string>
 
+    <string name="my_progress">My progress</string>
+    <string name="stats_practiced">Signs practiced: %1$d of %2$d</string>
+    <string name="stats_accuracy">Overall accuracy: %1$d%%</string>
+    <string name="stats_weakest_first">Weakest signs first. These come up more often in quizzes.</string>
+    <string name="stats_empty">No answers yet. Play a game and your results will show up here.</string>
+    <string name="stats_reset">Reset progress</string>
+    <string name="stats_reset_confirm_title">Reset progress?</string>
+    <string name="stats_reset_confirm_text">All saved answers will be deleted. This cannot be undone.</string>
+    <string name="stats_reset_confirm">Reset</string>
+    <string name="cancel">Cancel</string>
+
     <!--    Signs   -->
     <string name="traffic_signals_ahead">Traffic signals ahead</string>
     <string name="crossroads">Crossroads</string>
