@@ -6,6 +6,8 @@ import javax.inject.Inject
 
 class QuizRepository @Inject constructor() {
 
+    private val distractorPicker = DistractorPicker()
+
     fun getRandomQuestion(): QuizQuestion {
         val shuffledSigns = Signs.entries.toMutableList().shuffled()
         return QuizQuestion(
@@ -27,7 +29,6 @@ class QuizRepository @Inject constructor() {
         exceptSign: Signs,
         count: Int = 3,
     ): List<Signs> {
-        val otherSigns = Signs.entries.toMutableList().apply { remove(exceptSign) }
-        return otherSigns.shuffled().take(count)
+        return distractorPicker.pick(correctSign = exceptSign, count = count)
     }
 }
